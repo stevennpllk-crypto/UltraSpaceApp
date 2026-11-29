@@ -83,21 +83,21 @@ def main():
 
     manifest_path = ROOT / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    manifest["header"]["version"] = [7, 0, 0]
+    manifest["header"]["version"] = [8, 0, 0]
     manifest["header"]["description"] = (
-        "ULTRA REALISM V7 - 128px textures with seamless edge transitions"
+        "ULTRA REALISM V8 - 128px material detail with seamless edge transitions"
     )
     for module in manifest["modules"]:
         module["version"] = [7, 0, 0]
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     (ROOT / "README.md").write_text(
-        """# ULTRA REALISM 128 — V7
+        """# ULTRA REALISM 128 — V8
 
 Requested Minecraft Bedrock client: 1.26.70.2
-Texture resolution: 128×128; resource-pack version: 7.0.0.
+Texture resolution: 128×128; resource-pack version: 8.0.0.
 Contains 45 terrain atlas entries mapped to the pinned Mojang sample keys.
-V7 adds a 12-pixel edge transition pass to reduce visible seams when
+V8 adds material-family surface detail, followed by a 12-pixel edge transition pass to reduce visible seams when
 textures repeat across block faces. Alpha is retained and all images
 remain 128×128.
 
@@ -133,7 +133,7 @@ This is a resource pack, not a shader or PBR renderer.
                 assert im.size == (SIZE, SIZE), (rel, im.size)
                 im.verify()
 
-    print("V7_OK", OUT, OUT.stat().st_size, "bytes;",
+    print("V8_OK", OUT, OUT.stat().st_size, "bytes;",
           len(referenced), "unique 128x128 textures;",
           "worst opposite-edge channel gap", f"{worst_gap:.3f}")
 
