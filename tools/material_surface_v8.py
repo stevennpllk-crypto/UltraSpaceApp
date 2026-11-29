@@ -27,8 +27,8 @@ def main():
 
     changed = 0
     for filename in names:
-        path = ROOT / "textures" / (next(v["textures"] for v in entries.values()
-                                            if Path(v["textures"]).name == filename) + ".png")
+        path = ROOT / (next(v["textures"] for v in entries.values()
+                         if Path(v["textures"]).name == filename) + ".png")
         if not path.is_file():
             raise SystemExit(f"V8 missing {path}")
         name = path.stem
