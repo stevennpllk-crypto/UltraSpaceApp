@@ -6,6 +6,7 @@ on:
       - "tools/build_pack.py"
       - "tools/extend_pack_v4.py"
       - "tools/compatibility_v5.py"
+      - "tools/detail_pass_v6.py"
       - ".github/workflows/build-pack.yml"
   workflow_dispatch:
 
@@ -27,9 +28,11 @@ jobs:
         run: python tools/extend_pack_v4.py
       - name: Apply V5 vanilla atlas compatibility mapping and validate
         run: python tools/compatibility_v5.py
+      - name: Add V6 deterministic material microdetail and revalidate
+        run: python tools/detail_pass_v6.py
       - uses: actions/upload-artifact@v4
         with:
-          name: ULTRA-REALISM-128-Bedrock-1.26.70.2-V5
+          name: ULTRA-REALISM-128-Bedrock-1.26.70.2-V6
           path: dist/ULTRA_REALISM_128_BEDROCK_1.26.70.2.mcpack
           if-no-files-found: error
           retention-days: 30
