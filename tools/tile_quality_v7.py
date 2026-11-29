@@ -123,7 +123,7 @@ This is a resource pack, not a shader or PBR renderer.
         assert "textures/terrain_texture.json" in names
         packed_manifest = json.loads(archive.read("manifest.json"))
         packed_atlas = json.loads(archive.read("textures/terrain_texture.json"))
-        assert packed_manifest["header"]["version"] == [7, 0, 0]
+        assert packed_manifest["header"]["version"] == [8, 0, 0]
         assert packed_manifest["header"]["min_engine_version"] == [1, 26, 70]
         assert len(packed_atlas["texture_data"]) == 45
         for entry in packed_atlas["texture_data"].values():
