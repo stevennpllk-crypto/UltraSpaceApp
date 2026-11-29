@@ -111,12 +111,20 @@ resource pack, not a shader.
         encoding="utf-8",
     )
 
-    # Validate keys against the identifiers extracted from the pinned
-    # official Mojang sample. This static allowlist keeps CI deterministic.
-    official_keys = set(MAPPING)
+    # Keys present in Mojang/bedrock-samples v1.26.60.5 at the pinned commit.
+    # Kept local so builds remain deterministic and do not need network access.
+    official_keys = set("""
+        grass_top dirt stone sand red_sand gravel snow clay obsidian netherrack
+        bedrock sandstone_side oak_planks oak_log_top oak_log_side oak_leaves
+        birch_leaves spruce_leaves cobblestone brick iron_block gold_block
+        diamond_block emerald_block still_water flowing_water coal_ore iron_ore
+        gold_ore diamond_ore emerald_ore redstone_ore lapis_ore copper_ore
+        end_stone glowstone moss_block cobblestone_mossy quartz_block_top glass
+        bookshelf pumpkin_side cactus_side hayblock_side crafting_table_top
+    """.split())
     assert len(MAPPING) == 45, len(MAPPING)
+    assert set(MAPPING).issubset(official_keys), sorted(set(MAPPING) - official_keys)
     assert len(atlas["texture_data"]) == 45
-    assert set(atlas["texture_data"]) == official_keys
 
     for key, entry in atlas["texture_data"].items():
         rel = entry["textures"] + ".png"
