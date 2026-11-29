@@ -8,6 +8,7 @@ on:
       - "tools/compatibility_v5.py"
       - "tools/detail_pass_v6.py"
       - "tools/tile_quality_v7.py"
+      - "tools/material_surface_v8.py"
       - ".github/workflows/build-pack.yml"
   workflow_dispatch:
 
@@ -31,11 +32,13 @@ jobs:
         run: python tools/compatibility_v5.py
       - name: Add V6 deterministic material microdetail and revalidate
         run: python tools/detail_pass_v6.py
-      - name: Apply V7 seamless edge processing and quality validation
+      - name: Apply V8 material-family surface detail
+        run: python tools/material_surface_v8.py
+      - name: Reconcile V8 texture edges and validate final package
         run: python tools/tile_quality_v7.py
       - uses: actions/upload-artifact@v4
         with:
-          name: ULTRA-REALISM-128-Bedrock-1.26.70.2-V7
+          name: ULTRA-REALISM-128-Bedrock-1.26.70.2-V8
           path: dist/ULTRA_REALISM_128_BEDROCK_1.26.70.2.mcpack
           if-no-files-found: error
           retention-days: 30
